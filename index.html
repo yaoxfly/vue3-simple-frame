@@ -5,6 +5,52 @@
   <link rel="icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Chrome 63 等旧浏览器需要先补齐 globalThis -->
+  <script>
+    (function () {
+      var ua = navigator.userAgent
+      var isChrome = ua.indexOf('Chrome') > -1
+      var chromeVer = isChrome ? parseInt(ua.split('Chrome/')[1].split('.')[0], 10) : 100
+
+      if (typeof Proxy === 'undefined') {
+        var fatalMsg = '【系统提示】检测到您的浏览器版本过低，无法支撑现代业务运行。\n建议方案：\n1. 请联系信息部门升级浏览器；\n2. 若您使用的是双核浏览器，请切换至“极速模式”。'
+        alert(fatalMsg)
+        if (window.stop) window.stop()
+        return
+      }
+
+      var hasClosed = sessionStorage.getItem('ignore_browser_warning')
+      if (isChrome && chromeVer < 63 && !hasClosed) {
+        var injectNotice = function () {
+          if (document.getElementById('browser-upgrade-notice')) return
+
+          var div = document.createElement('div')
+          div.id = 'browser-upgrade-notice'
+          div.style = 'background:#fffbe6;color:#856404;padding:10px 45px 10px 15px;text-align:center;font-size:13px;border-bottom:1px solid #ffe58f;position:relative;z-index:99999;line-height:1.5;'
+          div.innerHTML = '<strong>建议升级：</strong>当前 Chrome ' + chromeVer + ' 版本较低，系统已开启兼容模式。建议升级浏览器以获得最佳体验。' +
+            '<span id="close-notice-btn" style="position:absolute;right:15px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:20px;line-height:1;color:#999;">×</span>'
+          document.body.insertBefore(div, document.body.firstChild)
+          document.getElementById('close-notice-btn').onclick = function () {
+            div.style.display = 'none'
+            sessionStorage.setItem('ignore_browser_warning', 'true')
+          }
+        }
+
+        if (document.readyState === 'complete') injectNotice()
+        else window.addEventListener('load', injectNotice)
+      }
+    })()
+
+    if (typeof globalThis === 'undefined') {
+      Object.defineProperty(Object.prototype, '__global__', {
+        get: function () { return this },
+        configurable: true
+      })
+      __global__.globalThis = __global__
+      delete Object.prototype.__global__
+    }
+  </script>
+
   <% for(let item of cdn.css) { %>
     <% if (item.rel) { %>
       <link href="<%=item.url%>" rel="<%=item.rel%>"  <%=item.crossorigin%>  as="style"  />

@@ -50,19 +50,19 @@ export default defineComponent({
             <input type="file" onChange={(event) => handleFileChange(event)} />
             <button onClick={() => uploadFile()}>上传文件</button>
             <button onClick={() => download()}>下载文件</button>
-            <div class='tw-flex tw-justify-center  tw-items-center  tw-bg-gray-50  tw-text-black'>
+            <div class='flex justify-center items-center bg-gray-50 text-black'>
               <span > 我是首页{config.server}</span>
             </div>
 
-            <div class='tw-m-16  tw-text-large  tw-bg-primary tw-rounded ' >
+            <div class='m-16 text-large bg-primary rounded' >
               容器1
             </div>
 
-            <div class='tw-m-16  tw-text-base  tw-bg-primary-10  tw-text-regular tw-border-base  tw-border tw-leading-32 ' >
+            <div class='m-16 text-base bg-primary-10 text-regular border-base border border-solid leading-32' >
               容器2
             </div>
 
-            <input v-model={input.value} class='tw-w-500 tw-border tw-border-solid tw-border-black' ></input>
+            <input v-model={input.value} class='w-500 border border-solid border-black' ></input>
           </>
       )
     }

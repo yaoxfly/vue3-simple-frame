@@ -2,4 +2,5 @@ import App from './App.vue'
 import router from './router'
 import { createPinia } from 'pinia'
 import '@/assets/css/index.css'
+import 'virtual:uno.css'
 createApp(App).use(router).use(createPinia()).mount('#app')
